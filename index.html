@@ -1,32 +1,153 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Links</title>
+<title>Eminx</title>
+
+<style>
+#links {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#links a {
+    position: absolute;
+    pointer-events: auto;
+    opacity: 0.35;
+    color: #777;
+}
+
+#content {
+    position: relative;
+    z-index: 1;
+}
+</style>
 </head>
+
 <body>
-<main id="links" style="position: relative; min-height: 100vh;">
-<a href="./911archhivecapture/" style="position: absolute;">Archive Pocket</a>
-<a href="./ticket.html" style="position: absolute;">Train ticket</a>
+
+<!-- Random background links -->
+<main id="links">
+    <a href="./911archhivecapture/">Archive Pocket</a>
+    <a href="./ticket.html">Train ticket</a>
 </main>
+
 <script>
 const seed = 9112001;
 let state = seed >>> 0;
 
 function random() {
-  state += 0x6D2B79F5;
-  let value = state;
-  value = Math.imul(value ^ value >>> 15, value | 1);
-  value ^= value + Math.imul(value ^ value >>> 7, value | 61);
-  return ((value ^ value >>> 14) >>> 0) / 4294967296;
+    state += 0x6D2B79F5;
+    let value = state;
+    value = Math.imul(value ^ value >>> 15, value | 1);
+    value ^= value + Math.imul(value ^ value >>> 7, value | 61);
+    return ((value ^ value >>> 14) >>> 0) / 4294967296;
 }
 
-document.querySelectorAll("#links a").forEach(link => {
-  link.style.left = `${5 + random() * 90}%`;
-  link.style.top = `${5 + random() * 90}%`;
-  link.style.transform = `translate(-50%, -50%) rotate(${random() * 36 - 18}deg)`;
-});
+function positionLinks() {
+    document.querySelectorAll("#links a").forEach(link => {
+        link.style.left = `${5 + random() * 90}%`;
+        link.style.top = `${5 + random() * 90}%`;
+        link.style.transform =
+            `translate(-50%, -50%) rotate(${random() * 36 - 18}deg)`;
+    });
+}
+
+positionLinks();
 </script>
+
+<!-- Portfolio -->
+<div id="content">
+
+<h1>Eminx</h1>
+<h3>Independent Researcher | Digital Media | Technology</h3>
+
+<p>
+I am an independent researcher with interests and experience across
+digital media, technology, archival preservation, and online communities.
+</p>
+
+<p>
+My work spans media research, digital preservation, geospatial mapping,
+reverse engineering, and the practical application of artificial
+intelligence. I have participated in collaborative research projects,
+contributed to open-source mapping initiatives, and worked with
+digital media.
+</p>
+
+<h2>Research & Preservation</h2>
+
+<p>
+Involved in independent and collaborative media preservation and
+archival research projects, including work relating to historical
+media and internet history.
+</p>
+
+<p>Selected coverage:</p>
+
+<ul>
+<li>
+<a href="https://www.cnn.com/2025/09/11/us/9-11-media-preservation-group-archive">
+CNN – 9/11 Media Preservation Group (2025)
+</a>
+</li>
+<li>
+<a href="https://www.wbur.org/endlessthread/2023/09/08/wtc-muzak">
+WBUR / NPR – World Trade Center Muzak Research (2023)
+</a>
+</li>
+</ul>
+
+<h2>Technology & Digital Research</h2>
+
+<ul>
+<li>Artificial intelligence and AI-assisted research.</li>
+<li>Software reverse engineering.</li>
+<li>Digital archiving and information retrieval.</li>
+<li>Technical experimentation.</li>
+<li>Online research and digital communities.</li>
+</ul>
+
+<h2>Geospatial Mapping</h2>
+
+<p>
+Contributions to OpenStreetMap, including independent mapping
+work in Chepstow, Ontario.
+</p>
+
+<h2>Media & Online Communities</h2>
+
+<p>
+Experience with digital media editing, online content, and
+collaborative internet research. Acquainted with independent
+researchers and communities working in digital media and
+archival projects.
+</p>
+
+<h2>Education</h2>
+
+<ul>
+<li>Computer Technology, secondary school.</li>
+<li>Specialist High Skills Major (SHSM) credit.</li>
+</ul>
+
+<h2>Interests</h2>
+
+<p>
+Digital preservation, internet history, artificial intelligence,
+cartography, software, archival research, and technology.
+</p>
+
+<h2>Contact</h2>
+
+<p>[Add contact information]</p>
+
+</div>
+
 </body>
 </html>
